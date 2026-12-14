@@ -6,8 +6,6 @@
 **/dist-ssr/
 
 # Env and secrets
-.env
-.env.*
 !.env.example
 
 # Logs
@@ -16,7 +14,6 @@ logs/
 npm-debug.log*
 
 # Editor / OS
-.vscode/*
 !.vscode/extensions.json
 .idea/
 .DS_Store
@@ -25,3 +22,4 @@ Thumbs.db
 
 # Tooling
 *.tsbuildinfo
+config.bat

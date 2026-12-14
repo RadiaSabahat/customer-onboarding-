@@ -1,4 +1,8 @@
 import { ACTIVATION_CODE_FIXTURES } from './activationCodes.fixture.js'
+import {
+  isEmailRegistered,
+  savePendingRegistration,
+} from '../registration/registrationStore.js'
 
 const EXISTING_EMAIL = 'existing@company.com'
 
@@ -12,7 +16,7 @@ export async function mockCheckEmail(email) {
   await delay(300)
   const normalized = String(email).trim().toLowerCase()
   return {
-    available: normalized !== EXISTING_EMAIL,
+    available: normalized !== EXISTING_EMAIL && !isEmailRegistered(normalized),
     email: normalized,
   }
 }
@@ -77,13 +81,35 @@ export async function mockCreateRegistration(payload) {
 
   const slug = slugifyOrganizationName(payload.organization?.name) || 'org'
   const organizationId = `org_${crypto.randomUUID().slice(0, 8)}`
+  const subdomain = `${slug}.iotdots.com`
+
+  const record = savePendingRegistration({
+    organization: {
+      ...payload.organization,
+      organizationId,
+      subdomain,
+    },
+    administrator: {
+      fullName: payload.administrator.fullName,
+      email: payload.administrator.email,
+      phone: payload.administrator.phone,
+    },
+    activation: {
+      ...payload.activation,
+      purchaseId: verify.purchaseId,
+      hardware: verify.hardware ?? [],
+    },
+    credentials: { password: payload.administrator.password },
+  })
 
   return {
     ok: true,
+    requestId: record.id,
     organizationId,
-    subdomain: `${slug}.iotdots.com`,
+    subdomain,
     message:
-      'Registration received (mock). In production, we would email you a verification link before activating access.',
+      'Your registration request was submitted. An IoT administrator must approve your account before you can sign in.',
+    pendingApproval: true,
     mock: true,
   }
 }
