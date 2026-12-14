@@ -1,0 +1,28 @@
+:root {
+  --color-bg: #0f1419;
+  --color-surface: #1a222d;
+  --color-surface-elevated: #242e3c;
+  --color-border: #2f3d4f;
+  --color-text: #e8eef4;
+  --color-text-muted: #8b9cb3;
+  --color-primary: #2dd4bf;
+  --color-primary-hover: #5eead4;
+  --color-primary-on: #042f2e;
+  --color-error: #f87171;
+  --color-success: #4ade80;
+
+  --font-sans: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --shadow-card: 0 12px 40px rgba(0, 0, 0, 0.35);
+  --input-height: 2.75rem;
+  --register-card-max-width: 75rem;
+  --content-max-width: 75rem;
+  --nav-height: 4rem;
+}
