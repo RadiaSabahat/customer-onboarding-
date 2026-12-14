@@ -34,6 +34,18 @@ Open [http://localhost:5173](http://localhost:5173) — landing page with **Get 
 
 Mock duplicate email: `existing@company.com`
 
+### Demo approval flow (localStorage)
+
+1. **Register** at `/register` with code `IOT-VALID-2025` — request saved as **pending**.
+2. **IoT Admin sign-in** at `/sign-in` — role **IoT Admin**:
+   - Email: `admin@iotdots.com`
+   - Password: `IoTDotsAdmin!2025` (override via `VITE_MOCK_IOT_ADMIN_*` in `.env`)
+3. Open **Admin → Permissions** — **Activate** the request.
+4. **Customer Admin sign-in** — same email/password used at registration.
+5. Complete **Welcome → Setup wizard → Dashboard**.
+
+Passwords in localStorage are **demo only**. See [docs/onboarding-api-gaps.md](docs/onboarding-api-gaps.md).
+
 ## License
 
 Proprietary — IoTDots.

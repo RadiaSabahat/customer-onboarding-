@@ -421,19 +421,18 @@ export default function RegistrationForm() {
   if (submitStatus === 'success' && submitResult) {
     return (
       <div className="form-card registration-success">
-        <h2>Account created</h2>
+        <h2>Registration submitted</h2>
         {submitResult.mock && isMockApiEnabled() ? (
           <p className="mock-banner" role="status">
-            Mock registration — no account was persisted. Connect a real API to enable production
-            sign-up.
+            Stored locally for demo — your request appears in the IoT Admin Permissions tab until
+            approved.
           </p>
         ) : null}
         <p>
-          Your organization ID: <strong>{submitResult.organizationId}</strong>
+          Organization ID (reserved): <strong>{submitResult.organizationId}</strong>
         </p>
         <p>
-          After email verification, you will sign in at:{' '}
-          <strong>{submitResult.subdomain}</strong>
+          Planned tenant: <strong>{submitResult.subdomain}</strong>
         </p>
         <p className="text-muted">{submitResult.message}</p>
         <Link className="btn btn-primary" to="/sign-in">
